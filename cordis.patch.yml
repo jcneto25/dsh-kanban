@@ -1,0 +1,9 @@
+# The kanban bundle: the board's domain service, the GitHub issue source that
+# mirrors into it, and the browser page that draws it.
+- insert:
+    - id: kanban
+      name: dsh-kanban
+    - id: kanban-controller
+      name: dsh-kanban-controller
+    - id: ui-kanban
+      name: dsh-client-ui-kanban

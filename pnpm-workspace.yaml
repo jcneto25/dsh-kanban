@@ -1,0 +1,6 @@
+packages:
+  - packages/*
+
+# One zod, or a schema built by one copy is not the type another copy accepts.
+overrides:
+  zod: 4.4.3

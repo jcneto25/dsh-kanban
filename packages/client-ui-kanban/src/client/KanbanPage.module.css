@@ -1,0 +1,303 @@
+/* One workspace's board: seven columns in a horizontal strip, each column a
+   drop target. Geometry stays neutral so the shell's theme owns the colours. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: 12px;
+  padding: 16px 20px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.spacer { flex: 1 }
+
+.control {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 4px 8px;
+  opacity: 0.85;
+}
+
+.control:hover { opacity: 1 }
+
+.primary {
+  font: inherit;
+  color: inherit;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-weight: 600;
+}
+
+.board {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(260px, 1fr);
+  gap: 10px;
+  align-items: start;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  min-height: 0;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 8px;
+  padding: 8px;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  min-height: 120px;
+}
+
+.columnOver {
+  outline: 2px dashed color-mix(in srgb, currentColor 55%, transparent);
+  outline-offset: -2px;
+}
+
+.columnHead {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.count { margin-left: auto; font-weight: 400; opacity: 0.7 }
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card {
+  border-radius: 6px;
+  padding: 8px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  /* A card is a grid child: without this its widest line decides the column width. */
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.cardDragging { opacity: 0.45 }
+
+/* Long titles and source badges wrap instead of widening the card. */
+.cardTitle {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.cardMeta { display: flex; gap: 6px; align-items: center; font-size: 11px; opacity: 0.75; flex-wrap: wrap }
+
+.tag {
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 999px;
+  padding: 0 6px;
+  font-size: 10px;
+  text-transform: uppercase;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.blocked {
+  font-size: 11px;
+  color: color-mix(in srgb, #e5534b 80%, currentColor);
+  border-left: 2px solid currentColor;
+  padding-left: 6px;
+}
+
+.cardActions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.cardActions select { flex: 1 1 auto; min-width: 0; max-width: 100% }
+
+.mini {
+  font: inherit;
+  font-size: 11px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 5px;
+  padding: 2px 6px;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.mini:hover { background: color-mix(in srgb, currentColor 10%, transparent) }
+
+.empty { font-size: 12px; opacity: 0.6; margin: 0 }
+
+.notice {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: color-mix(in srgb, #e5534b 15%, transparent);
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+}
+
+.dialog {
+  width: min(560px, calc(100vw - 40px));
+  max-height: calc(100vh - 80px);
+  overflow: auto;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #1b1d21;
+  color: #e6e6e6;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px }
+
+.field input, .field textarea, .field select {
+  font: inherit;
+  font-size: 13px;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+.field textarea { min-height: 68px; resize: vertical }
+
+.dialogActions { display: flex; gap: 8px; justify-content: flex-end }
+
+/* --- scan scope dialog --- */
+
+.optionRow {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.optionRow > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hint {
+  font-size: 11px;
+  opacity: 0.7;
+  overflow-wrap: anywhere;
+}
+
+.browser {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 8px;
+  max-height: 260px;
+  overflow: auto;
+}
+
+.browserHead {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.browserList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.browserRow {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+  font: inherit;
+  font-size: 12px;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  padding: 3px 6px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.browserRow:hover { background: rgba(255, 255, 255, 0.07) }
+
+.browserRowOn { background: rgba(255, 255, 255, 0.12) }
+
+/* The generated prompt, shown before it reaches a composer. */
+.promptPreview {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  max-height: 240px;
+  overflow: auto;
+  border: 1px solid var(--dsh-border, #333);
+  border-radius: 6px;
+  background: var(--dsh-surface-sunken, #111);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

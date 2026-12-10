@@ -1,0 +1,43 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/kanban/kanban/README.md
+/:
+  en: 0bff87461e26c54e
+  zh: 48ea1d527d240456
+/deepseek-ai-dsh-kanban:
+  en: 52fba1da5f252f44
+  zh: 0b6ab4a9ce1056fa
+/deepseek-ai-dsh-kanban/summary:
+  en: bb20d59e6d7ba8be
+  zh: e6d4a5cd44fd85d6
+/deepseek-ai-dsh-kanban/table-of-contents:
+  en: 7cea527235fe8038
+  zh: f93b03a3ca6f1c20
+/deepseek-ai-dsh-kanban/what-it-registers:
+  en: 0ac15f1d1f93f15b
+  zh: a8b18de7f48172e1
+/deepseek-ai-dsh-kanban/the-board-model:
+  en: 22e4da86e665aff9
+  zh: 2fe1efaf900c54ae
+/deepseek-ai-dsh-kanban/the-gates:
+  en: 25b67772c5a7ce9b
+  zh: 39e54cd919cc7777
+/deepseek-ai-dsh-kanban/ordering:
+  en: 12fcbf9a998c3f2a
+  zh: 9552e7fb0333d1b0
+/deepseek-ai-dsh-kanban/scanning-the-repository-s-documents:
+  en: c7dadebfaf9c6f27
+  zh: fc13e325be04d2f0
+/deepseek-ai-dsh-kanban/model-experience:
+  en: 8e30f709c4709bc9
+  zh: 6606f3af6ef158b2
+/deepseek-ai-dsh-kanban/model-experience/kv-cache-effect:
+  en: 6b574150168aad3d
+  zh: a4e8631996b3623e
+/deepseek-ai-dsh-kanban/known-limitations-and-deferred-work:
+  en: 309986e0588e31de
+  zh: 88c7c213de9d2f80
+/deepseek-ai-dsh-kanban/known-limitations-and-deferred-work/dev-note:
+  en: 00c8cfa4ca005899
+  zh: d856292f4cf1e8a8

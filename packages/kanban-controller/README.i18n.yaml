@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/api/kanban-controller/README.md
+/:
+  en: af6b0e9c59b0119e
+  zh: af6b0e9c59b0119e
+/deepseek-ai-dsh-api-kanban-controller:
+  en: 9a784cd69a71ed7f
+  zh: 59ff08f16e3fc1c4
+/deepseek-ai-dsh-api-kanban-controller/summary:
+  en: a0595b0144346e07
+  zh: 855bc8649f487f96
+/deepseek-ai-dsh-api-kanban-controller/table-of-contents:
+  en: 7ad24790a7d7575a
+  zh: 9b0266e01cd8fe98
+/deepseek-ai-dsh-api-kanban-controller/what-it-registers:
+  en: 965728d8c06790d0
+  zh: 0ee9741eae38c5a5
+/deepseek-ai-dsh-api-kanban-controller/how-the-source-is-detected:
+  en: 7522018def0742eb
+  zh: 36956aeb55ba43ba
+/deepseek-ai-dsh-api-kanban-controller/mirroring:
+  en: ae672d35ccc7af49
+  zh: dc8212621f7261a1
+/deepseek-ai-dsh-api-kanban-controller/model-experience:
+  en: b114c09eb6d48da9
+  zh: 07ce395a1d99ad83
+/deepseek-ai-dsh-api-kanban-controller/model-experience/kv-cache-effect:
+  en: 183b579d1758d2c6
+  zh: 1e72730a5a0c1a25
+/deepseek-ai-dsh-api-kanban-controller/known-limitations-and-deferred-work:
+  en: fb01f44f33080d0b
+  zh: 600ab757ef3bfec4
+/deepseek-ai-dsh-api-kanban-controller/known-limitations-and-deferred-work/dev-note:
+  en: 2dcd45e2f5a85bd5
+  zh: b5dba961776c2cdf
